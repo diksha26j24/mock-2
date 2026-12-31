@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [4955385] - 2026-12-31 14:36:00 IST
+
+- **Progression**: `7edb173` --> `c471522` --> `4955385`
+- **Old Commit Hash**: `7edb173`
+- **New Commit Hash**: `4955385`
+- **Timestamp (IST)**: `2026-12-31 14:36:00 IST`
+- **Commit Message**: `fix(android): set launcher label to Refundia and move MainActivity to com.example.refundia`
+
+### Progression Summary
+Fixed `AndroidManifest.xml` `android:label` from `rainwater_calculator` to `Refundia`.
+Moved `MainActivity.kt` from `com.example.rainwater_calculator` to `com.example.refundia` so Android resolves `.MainActivity` at launch.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [7edb173] - 2026-12-31 13:10:00 IST
 
 - **Progression**: `67ea617` --> `a0f95e2` --> `7edb173`
