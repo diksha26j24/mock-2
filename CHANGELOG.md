@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c8914d6] - 2026-12-31 11:51:00 IST
+
+- **Progression**: `19f2cab` --> `df0c09e` --> `c8914d6`
+- **Old Commit Hash**: `19f2cab`
+- **New Commit Hash**: `c8914d6`
+- **Timestamp (IST)**: `2026-12-31 11:51:00 IST`
+- **Commit Message**: `feat(nav): add Refundia splash screen, AppState, and 5-tab MainShell navigation`
+
+### Progression Summary
+Added `SplashScreen` with Refundia branding and automatic transition into the app.
+Implemented `AppState` (`ChangeNotifier` + `SharedPreferences`) for offline user session, theme, bookmarks, progress, and quiz scores.
+Created `MainShell` with 5-tab `NavigationBar`, `PopScope` back-to-home navigation, and AppBar actions for Bookmarks, Profile, and Logout.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [19f2cab] - 2026-12-31 11:49:30 IST
 
 - **Progression**: `69370ef` --> `8d6057a` --> `19f2cab`
