@@ -74,7 +74,10 @@ class _MainShellState extends State<MainShell> {
             ),
           1 => EducationScreen(appState: widget.appState),
           2 => SearchScreen(appState: widget.appState),
-          3 => QuizScreen(appState: widget.appState),
+          3 => QuizScreen(
+              appState: widget.appState,
+              onNavigateDashboard: () => setState(() => _index = 0),
+            ),
           _ => Center(
               child: Text(
                 '${_titles[_index]} (Tab ${_index + 1})',

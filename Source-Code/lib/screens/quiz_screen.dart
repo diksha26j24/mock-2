@@ -4,9 +4,14 @@ import '../providers/app_state.dart';
 
 /// Offline multiple-choice quiz with instant feedback, score calculation, and retry.
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key, required this.appState});
+  const QuizScreen({
+    super.key,
+    required this.appState,
+    this.onNavigateDashboard,
+  });
 
   final AppState appState;
+  final VoidCallback? onNavigateDashboard;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -57,9 +62,16 @@ class _QuizScreenState extends State<QuizScreen> {
 
     if (_finished) {
       final total = kQuizQuestions.length;
+      final incorrect = total - _score;
       final pct = ((_score / total) * 100).round();
+      final feedback = pct >= 80
+          ? 'Excellent! You know your consumer refund rights well.'
+          : (pct >= 50
+              ? 'Good job! Review a few topics to master all refund rules.'
+              : 'Keep learning! Read the Refund Education guides and try again.');
+
       return Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -67,29 +79,57 @@ class _QuizScreenState extends State<QuizScreen> {
               Icon(Icons.emoji_events_rounded, size: 72, color: scheme.primary),
               const SizedBox(height: 16),
               Text(
-                'Quiz Complete!',
+                'Quiz Results',
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
               ),
+              const SizedBox(height: 12),
+              Text(
+                '$pct%',
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: scheme.primary,
+                    ),
+              ),
               const SizedBox(height: 8),
               Text(
-                'You scored $_score out of $total ($pct%)',
+                'Correct: $_score   •   Incorrect: $incorrect',
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 6),
               Text(
-                'Best Score: ${widget.appState.quizBestScore} / $total',
+                'Best Score: ${widget.appState.quizBestScore} / $total  (Attempts: ${widget.appState.quizAttempts})',
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),
+              ),
+              const SizedBox(height: 14),
+              Card(
+                color: scheme.secondaryContainer,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Text(
+                    feedback,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: scheme.onSecondaryContainer),
+                  ),
+                ),
               ),
               const SizedBox(height: 24),
               FilledButton.icon(
                 onPressed: _restart,
                 icon: const Icon(Icons.replay),
-                label: const Text('Retake Quiz'),
+                label: const Text('Retry Quiz'),
               ),
+              if (widget.onNavigateDashboard != null) ...[
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  onPressed: widget.onNavigateDashboard,
+                  icon: const Icon(Icons.dashboard_outlined),
+                  label: const Text('Back to Dashboard'),
+                ),
+              ],
             ],
           ),
         ),
