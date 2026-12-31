@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5f58c74] - 2026-12-31 12:15:00 IST
+
+- **Progression**: `8922c1d` --> `84142d5` --> `5f58c74`
+- **Old Commit Hash**: `8922c1d`
+- **New Commit Hash**: `5f58c74`
+- **Timestamp (IST)**: `2026-12-31 12:15:00 IST`
+- **Commit Message**: `feat(references): add offline Quick Refund References cards with topic navigation`
+
+### Progression Summary
+Added an offline Quick Refund References section to `DashboardScreen` with short key-right explanations.
+Each reference card navigates directly to its full `TopicDetailScreen`.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [8922c1d] - 2026-12-31 12:13:00 IST
 
 - **Progression**: `b27bca9` --> `c93485e` --> `8922c1d`
