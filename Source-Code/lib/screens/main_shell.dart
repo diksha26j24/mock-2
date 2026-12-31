@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../providers/app_state.dart';
 import 'dashboard_screen.dart';
 import 'education_screen.dart';
+import 'search_screen.dart';
 
 /// Main 5-tab navigation shell for Refundia.
 class MainShell extends StatefulWidget {
@@ -68,6 +69,7 @@ class _MainShellState extends State<MainShell> {
               onNavigateTab: (i) => setState(() => _index = i),
             ),
           1 => EducationScreen(appState: widget.appState),
+          2 => SearchScreen(appState: widget.appState),
           _ => Center(
               child: Text(
                 '${_titles[_index]} (Tab ${_index + 1})',
