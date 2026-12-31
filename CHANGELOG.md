@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3821277] - 2026-12-31 11:55:00 IST
+
+- **Progression**: `c8914d6` --> `a09e70c` --> `3821277`
+- **Old Commit Hash**: `c8914d6`
+- **New Commit Hash**: `3821277`
+- **Timestamp (IST)**: `2026-12-31 11:55:00 IST`
+- **Commit Message**: `feat(auth): add offline demo login and registration with validation and session persistence`
+
+### Progression Summary
+Created `AuthScreen` with Login/Register toggle, form validation, and password visibility toggle.
+Documented in-UI that authentication is an offline demonstration mode using `SharedPreferences` (no Firebase/internet).
+Wired auth gate in `RefundiaApp` so logged-out users see `AuthScreen` and logged-in users enter `MainShell`.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [c8914d6] - 2026-12-31 11:51:00 IST
 
 - **Progression**: `19f2cab` --> `df0c09e` --> `c8914d6`
