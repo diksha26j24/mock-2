@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'providers/app_state.dart';
+import 'screens/auth_screen.dart';
 import 'screens/main_shell.dart';
 import 'screens/splash_screen.dart';
 import 'theme/app_theme.dart';
@@ -29,7 +30,9 @@ class _RefundiaAppState extends State<RefundiaApp> {
           themeMode: widget.appState.isDarkMode ? ThemeMode.dark : ThemeMode.light,
           home: _showSplash
               ? SplashScreen(onFinished: () => setState(() => _showSplash = false))
-              : MainShell(appState: widget.appState),
+              : (widget.appState.isLoggedIn
+                  ? MainShell(appState: widget.appState)
+                  : AuthScreen(appState: widget.appState)),
         );
       },
     );
