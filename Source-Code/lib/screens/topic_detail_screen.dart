@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../data/refund_data.dart';
 import '../models/refund_topic.dart';
 import '../providers/app_state.dart';
 
@@ -98,6 +99,28 @@ class TopicDetailScreen extends StatelessWidget {
                       },
                 icon: Icon(isCompleted ? Icons.check_circle : Icons.check),
                 label: Text(isCompleted ? 'Completed' : 'Mark as Completed'),
+              ),
+              const SizedBox(height: 10),
+              Builder(
+                builder: (context) {
+                  final idx = kRefundTopics.indexWhere((t) => t.id == topic.id);
+                  if (idx < 0 || idx >= kRefundTopics.length - 1) {
+                    return const SizedBox.shrink();
+                  }
+                  final nextTopic = kRefundTopics[idx + 1];
+                  return OutlinedButton.icon(
+                    onPressed: () => Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (_) => TopicDetailScreen(
+                          topic: nextTopic,
+                          appState: appState,
+                        ),
+                      ),
+                    ),
+                    icon: const Icon(Icons.arrow_forward),
+                    label: Text('Next: ${nextTopic.title}'),
+                  );
+                },
               ),
             ],
           ),
