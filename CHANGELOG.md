@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [656b17a] - 2026-12-31 12:06:00 IST
+
+- **Progression**: `57951da` --> `1e13495` --> `656b17a`
+- **Old Commit Hash**: `57951da`
+- **New Commit Hash**: `656b17a`
+- **Timestamp (IST)**: `2026-12-31 12:06:00 IST`
+- **Commit Message**: `feat(education): add sequential Next Topic navigation in TopicDetailScreen`
+
+### Progression Summary
+Added a sequential `Next: <Topic>` button to `TopicDetailScreen` so users can read through all offline refund awareness guides without returning to the list.
+Verified readable headings, key rights, step-by-step actions, and real-world examples are all available offline.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [57951da] - 2026-12-31 12:04:00 IST
 
 - **Progression**: `ad047db` --> `a4a491a` --> `57951da`
