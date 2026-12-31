@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [db950dd] - 2026-12-31 12:08:00 IST
+
+- **Progression**: `656b17a` --> `34fc9a9` --> `db950dd`
+- **Old Commit Hash**: `656b17a`
+- **New Commit Hash**: `db950dd`
+- **Timestamp (IST)**: `2026-12-31 12:08:00 IST`
+- **Commit Message**: `feat(search): add offline case-insensitive SearchScreen with clear and empty state`
+
+### Progression Summary
+Implemented `SearchScreen` with case-insensitive offline matching across topic titles, categories, summaries, rights, steps, and examples.
+Added a clear-search button, helpful no-results message, and direct navigation to `TopicDetailScreen`.
+Wired `SearchScreen` into `MainShell` tab 2.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [656b17a] - 2026-12-31 12:06:00 IST
 
 - **Progression**: `57951da` --> `1e13495` --> `656b17a`
