@@ -3,6 +3,7 @@ import '../providers/app_state.dart';
 import 'bookmarks_screen.dart';
 import 'dashboard_screen.dart';
 import 'education_screen.dart';
+import 'progress_screen.dart';
 import 'quiz_screen.dart';
 import 'search_screen.dart';
 
@@ -78,6 +79,7 @@ class _MainShellState extends State<MainShell> {
               appState: widget.appState,
               onNavigateDashboard: () => setState(() => _index = 0),
             ),
+          4 => ProgressScreen(appState: widget.appState),
           _ => Center(
               child: Text(
                 '${_titles[_index]} (Tab ${_index + 1})',
