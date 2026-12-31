@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../providers/app_state.dart';
+import 'dashboard_screen.dart';
 
 /// Main 5-tab navigation shell for Refundia.
 class MainShell extends StatefulWidget {
@@ -60,12 +61,17 @@ class _MainShellState extends State<MainShell> {
             ),
           ],
         ),
-        body: Center(
-          child: Text(
-            '${_titles[_index]} (Tab ${_index + 1})',
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-        ),
+        body: _index == 0
+            ? DashboardScreen(
+                appState: widget.appState,
+                onNavigateTab: (i) => setState(() => _index = i),
+              )
+            : Center(
+                child: Text(
+                  '${_titles[_index]} (Tab ${_index + 1})',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+              ),
         bottomNavigationBar: NavigationBar(
           selectedIndex: _index,
           onDestinationSelected: (i) => setState(() => _index = i),

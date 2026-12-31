@@ -1,44 +1,134 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
+import '../providers/app_state.dart';
+import '../widgets/common_widgets.dart';
 
+/// Home dashboard with welcome banner, learning summaries, and quick navigation.
 class DashboardScreen extends StatelessWidget {
-  const DashboardScreen({super.key, required this.onCalculate});
+  const DashboardScreen({
+    super.key,
+    required this.appState,
+    required this.onNavigateTab,
+  });
 
-  final VoidCallback onCalculate;
+  final AppState appState;
+  final ValueChanged<int> onNavigateTab;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-        children: [
-          Text('RainWater', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          Text('Collection planner', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant)),
-          const SizedBox(height: 24),
-          Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [colors.primary, colors.tertiary]),
-              borderRadius: BorderRadius.circular(24),
-            ),
+    final scheme = Theme.of(context).colorScheme;
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          color: scheme.primaryContainer,
+          child: Padding(
+            padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('READY TO PLAN?', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 8),
-                const Text('Estimate your rainwater potential', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 18),
-                FilledButton.icon(
-                  onPressed: onCalculate,
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: colors.primary),
-                  icon: const Icon(Icons.calculate),
-                  label: const Text('Start calculation'),
+                Text(
+                  'Welcome, ${appState.userName}',
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: scheme.onPrimaryContainer,
+                      ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Learn your consumer refund rights, timelines, and dispute steps—100% offline.',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: scheme.onPrimaryContainer,
+                      ),
                 ),
               ],
             ),
           ),
-        ],
+        ),
+        const SizedBox(height: 16),
+        const SectionHeader(title: 'Your Summary'),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: StatCard(
+                icon: Icons.check_circle_outline,
+                label: 'Topics Read',
+                value: '${appState.completedTopicIds.length}',
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: StatCard(
+                icon: Icons.quiz_outlined,
+                label: 'Best Quiz',
+                value: '${appState.quizBestScore}',
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: StatCard(
+                icon: Icons.bookmarks_outlined,
+                label: 'Bookmarks',
+                value: '${appState.bookmarkedIds.length}',
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 20),
+        const SectionHeader(title: 'Explore Refundia'),
+        const SizedBox(height: 8),
+        _FeatureTile(
+          icon: Icons.menu_book_rounded,
+          title: 'Refund Education',
+          subtitle: 'Plain-language guides for e-commerce, travel, UPI & more.',
+          onTap: () => onNavigateTab(1),
+        ),
+        _FeatureTile(
+          icon: Icons.search_rounded,
+          title: 'Search Topics',
+          subtitle: 'Find answers by keyword, category, or refund scenario.',
+          onTap: () => onNavigateTab(2),
+        ),
+        _FeatureTile(
+          icon: Icons.quiz_rounded,
+          title: 'Knowledge Quiz',
+          subtitle: 'Test your understanding and save your best score.',
+          onTap: () => onNavigateTab(3),
+        ),
+        _FeatureTile(
+          icon: Icons.insights_rounded,
+          title: 'Learning Progress',
+          subtitle: 'Track completed modules and quiz attempts.',
+          onTap: () => onNavigateTab(4),
+        ),
+      ],
+    );
+  }
+}
+
+class _FeatureTile extends StatelessWidget {
+  const _FeatureTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        leading: CircleAvatar(child: Icon(icon)),
+        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+        subtitle: Text(subtitle),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
       ),
     );
   }
