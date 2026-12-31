@@ -3,6 +3,7 @@ import '../providers/app_state.dart';
 import 'bookmarks_screen.dart';
 import 'dashboard_screen.dart';
 import 'education_screen.dart';
+import 'profile_screen.dart';
 import 'progress_screen.dart';
 import 'quiz_screen.dart';
 import 'search_screen.dart';
@@ -56,8 +57,10 @@ class _MainShellState extends State<MainShell> {
               tooltip: 'Profile & Settings',
               icon: const Icon(Icons.person_outline),
               onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Profile screen coming in Prompt 13')),
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => ProfileScreen(appState: widget.appState),
+                  ),
                 );
               },
             ),

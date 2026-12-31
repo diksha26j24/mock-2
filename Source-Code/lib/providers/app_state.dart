@@ -86,6 +86,15 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateUserName(String name) async {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) return;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kUserName, trimmed);
+    _userName = trimmed;
+    notifyListeners();
+  }
+
   Future<void> toggleDarkMode() async {
     final prefs = await SharedPreferences.getInstance();
     _isDarkMode = !_isDarkMode;
