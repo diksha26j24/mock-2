@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b27bca9] - 2026-12-31 12:12:00 IST
+
+- **Progression**: `cd596d5` --> `cfac8b3` --> `b27bca9`
+- **Old Commit Hash**: `cd596d5`
+- **New Commit Hash**: `b27bca9`
+- **Timestamp (IST)**: `2026-12-31 12:12:00 IST`
+- **Commit Message**: `feat(quiz): add offline QuizQuestion model, 5 MCQs, and QuizScreen`
+
+### Progression Summary
+Added `QuizQuestion` model and 5 offline multiple-choice refund-rights questions in `lib/data/refund_data.dart`.
+Built `QuizScreen` with progress bar, instant answer feedback, explanations, score calculation, and best-score persistence.
+Wired `QuizScreen` into `MainShell` tab 3.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [cd596d5] - 2026-12-31 12:10:00 IST
 
 - **Progression**: `db950dd` --> `c69e9c0` --> `cd596d5`
