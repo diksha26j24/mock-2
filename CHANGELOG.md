@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0b5e76f] - 2026-12-31 12:17:00 IST
+
+- **Progression**: `5f58c74` --> `1ef8444` --> `0b5e76f`
+- **Old Commit Hash**: `5f58c74`
+- **New Commit Hash**: `0b5e76f`
+- **Timestamp (IST)**: `2026-12-31 12:17:00 IST`
+- **Commit Message**: `feat(progress): add ProgressScreen with topic checklist and quiz stats`
+
+### Progression Summary
+Implemented `ProgressScreen` showing overall topic completion percentage, `LinearProgressIndicator`, best quiz score, and quiz attempts.
+Added an interactive Topic Checklist linking directly to `TopicDetailScreen`, with all progress persisted locally via `SharedPreferences`.
+Wired `ProgressScreen` into `MainShell` tab 4.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [5f58c74] - 2026-12-31 12:15:00 IST
 
 - **Progression**: `8922c1d` --> `84142d5` --> `5f58c74`
