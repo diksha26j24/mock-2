@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../providers/app_state.dart';
+import 'bookmarks_screen.dart';
 import 'dashboard_screen.dart';
 import 'education_screen.dart';
 import 'search_screen.dart';
@@ -42,8 +43,10 @@ class _MainShellState extends State<MainShell> {
               tooltip: 'Bookmarks',
               icon: const Icon(Icons.bookmarks_outlined),
               onPressed: () {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Bookmarks screen coming in Prompt 11')),
+                Navigator.of(context).push(
+                  MaterialPageRoute(
+                    builder: (_) => BookmarksScreen(appState: widget.appState),
+                  ),
                 );
               },
             ),
