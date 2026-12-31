@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [57951da] - 2026-12-31 12:04:00 IST
+
+- **Progression**: `ad047db` --> `a4a491a` --> `57951da`
+- **Old Commit Hash**: `ad047db`
+- **New Commit Hash**: `57951da`
+- **Timestamp (IST)**: `2026-12-31 12:04:00 IST`
+- **Commit Message**: `feat(education): add RefundTopic model, offline refund categories, and TopicDetailScreen`
+
+### Progression Summary
+Added `RefundTopic` model and 6 offline refund awareness categories in `lib/data/refund_data.dart`.
+Built `EducationScreen` with category filter chips, topic cards, and bookmark/completion indicators.
+Built `TopicDetailScreen` with key consumer rights, step-by-step actions, real-world examples, and completion tracking.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [ad047db] - 2026-12-31 12:02:00 IST
 
 - **Progression**: `3821277` --> `2a6503a` --> `ad047db`
