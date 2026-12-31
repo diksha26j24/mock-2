@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7edb173] - 2026-12-31 13:10:00 IST
+
+- **Progression**: `67ea617` --> `a0f95e2` --> `7edb173`
+- **Old Commit Hash**: `67ea617`
+- **New Commit Hash**: `7edb173`
+- **Timestamp (IST)**: `2026-12-31 13:10:00 IST`
+- **Commit Message**: `docs(readme): complete Refundia README with features, Mermaid flowchart, and setup guide`
+
+### Progression Summary
+Completed `README.md` with Refundia's application ID (`com.example.refundia`), 8 core features, end users, Mermaid technical flowchart, folder structure, build/test instructions, offline operation, and keylogger policy.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [67ea617] - 2026-12-31 12:30:00 IST
 
 - **Progression**: `32fb257` --> `d276a19` --> `67ea617`
