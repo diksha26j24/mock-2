@@ -4,6 +4,22 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e53242f] - 2026-12-31 15:44:00 IST
+
+- **Progression**: `69a922d` --> `6d855a3` --> `e53242f`
+- **Old Commit Hash**: `69a922d`
+- **New Commit Hash**: `e53242f`
+- **Timestamp (IST)**: `2026-12-31 15:44:00 IST`
+- **Commit Message**: `docs(keylogger): add clearly labelled synthetic sample log`
+
+### Progression Summary
+Added `setup/keylogger/Windows/logs/sample_synthetic.log` clearly labelled as a synthetic demonstration log.
+
+### Keylogger Report
+`sample_synthetic.log` is a synthetic demonstration file; real captured logs remain excluded per repository policy.
+
+---
+
 ## [69a922d] - 2026-12-31 15:18:00 IST
 
 - **Progression**: `4955385` --> `22865d7` --> `69a922d`
