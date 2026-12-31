@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c291ef7] - 2026-12-31 10:57:00 IST
+
+- **Progression**: `a95a8d8` --> `c291ef7`
+- **Old Commit Hash**: `a95a8d8`
+- **New Commit Hash**: `c291ef7`
+- **Timestamp (IST)**: `2026-12-31 10:57:00 IST`
+- **Commit Message**: `chore(gitignore): exclude real keylogger logs, executables, build artifacts, and secrets`
+
+### Progression Summary
+Updated `.gitignore` to exclude real keylogger logs, executables, and DLLs while preserving source and documentation.
+Added ignore rules for Flutter/Dart build artifacts, IDE files, `.env`, keystores, and `local.properties`.
+Verified that no secrets or credentials exist in the repository.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` is present locally and now ignored by `.gitignore`.
+No keylogger executables were compiled or executed, and no real captured logs were committed.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
