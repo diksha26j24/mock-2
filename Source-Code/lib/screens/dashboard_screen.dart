@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import '../data/refund_data.dart';
 import '../providers/app_state.dart';
 import '../widgets/common_widgets.dart';
+import 'topic_detail_screen.dart';
 
 /// Home dashboard with welcome banner, learning summaries, and quick navigation.
 class DashboardScreen extends StatelessWidget {
@@ -100,6 +102,35 @@ class DashboardScreen extends StatelessWidget {
           title: 'Learning Progress',
           subtitle: 'Track completed modules and quiz attempts.',
           onTap: () => onNavigateTab(4),
+        ),
+        const SizedBox(height: 16),
+        const SectionHeader(title: 'Quick Refund References (Offline)'),
+        const SizedBox(height: 8),
+        ...kRefundTopics.take(3).map(
+          (topic) => Card(
+            margin: const EdgeInsets.only(bottom: 8),
+            child: ListTile(
+              leading: Icon(topic.icon, color: scheme.primary),
+              title: Text(
+                topic.title,
+                style: const TextStyle(fontWeight: FontWeight.w600),
+              ),
+              subtitle: Text(
+                topic.keyRights.first,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              trailing: const Icon(Icons.open_in_new, size: 18),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => TopicDetailScreen(
+                    topic: topic,
+                    appState: appState,
+                  ),
+                ),
+              ),
+            ),
+          ),
         ),
       ],
     );
