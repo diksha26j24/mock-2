@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../models/quiz_question.dart';
 import '../models/refund_topic.dart';
 
 /// Static offline refund awareness topics.
@@ -122,5 +123,74 @@ const List<RefundTopic> kRefundTopics = [
     ],
     example:
         'A laptop develops a screen fault after 4 months. It is outside the 7-day return window, so you claim free repair or replacement under the 1-year manufacturer warranty.',
+  ),
+];
+
+/// Static offline multiple-choice quiz questions.
+const List<QuizQuestion> kQuizQuestions = [
+  QuizQuestion(
+    question:
+        'An online item marked "replacement only" arrives damaged or empty. What are you entitled to?',
+    options: [
+      'Nothing, because it is replacement-only',
+      'A full refund to your original payment method',
+      'Only a 50% store credit',
+      'You must pay return shipping first',
+    ],
+    correctIndex: 1,
+    explanation:
+        'Defective, damaged, or wrong items qualify for a full refund even on replacement-only or non-returnable listings.',
+  ),
+  QuizQuestion(
+    question:
+        'If an airline cancels your domestic flight, what can you insist on?',
+    options: [
+      'Only a travel voucher valid for 30 days',
+      'A full refund to your original payment source or an alternate flight',
+      'A partial refund minus 50% cancellation fee',
+      'Nothing if it was an operational issue',
+    ],
+    correctIndex: 1,
+    explanation:
+        'When the carrier cancels a flight, you have the right to choose a full refund or an alternate flight at no extra cost.',
+  ),
+  QuizQuestion(
+    question:
+        'Money is debited via UPI, but the merchant terminal shows "Failed." What should you save?',
+    options: [
+      'Only the store name',
+      'The UPI Reference Number (UTR) or bank transaction ID',
+      'Nothing, it cannot be tracked',
+      'A photo of the cashier',
+    ],
+    correctIndex: 1,
+    explanation:
+        'Saving the UTR / transaction ID lets you track automatic reversal and raise a bank dispute if needed.',
+  ),
+  QuizQuestion(
+    question:
+        'What is the key difference between a return policy and a manufacturer warranty?',
+    options: [
+      'They are identical',
+      'Return policies cover early returns/refunds; warranties cover manufacturing defects over months/years',
+      'Warranties only cover accessories',
+      'Return policies last 5 years',
+    ],
+    correctIndex: 1,
+    explanation:
+        'Return windows handle immediate returns/refunds, while warranties cover manufacturing defects for a longer period.',
+  ),
+  QuizQuestion(
+    question:
+        'A free trial auto-renewed today without you intending to keep it. What is the best first step?',
+    options: [
+      'Delete the app from your phone',
+      'Cancel the subscription in billing settings and request a refund promptly',
+      'Wait 30 days before contacting support',
+      'Block your bank card permanently',
+    ],
+    correctIndex: 1,
+    explanation:
+        'Cancelling immediately stops future charges, and prompt refund requests (within 48 hours) are often approved.',
   ),
 ];
