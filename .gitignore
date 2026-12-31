@@ -1,1 +1,29 @@
 .DS_Store
+
+# Keylogger real logs and binaries (preserve source/docs and .gitkeep)
+setup/keylogger/**/logs/*.log
+setup/keylogger/**/logs/*.txt
+!setup/keylogger/**/logs/.gitkeep
+!setup/keylogger/**/logs/sample_synthetic.log
+setup/keylogger/**/*.exe
+setup/keylogger/**/*.dll
+
+# Secrets and local config
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+**/android/local.properties
+**/android/key.properties
+
+# Flutter / Dart build artifacts
+**/build/
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/.idea/
+**/*.iml
