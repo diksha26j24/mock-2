@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [997d5c3] - 2026-12-31 12:19:00 IST
+
+- **Progression**: `0b5e76f` --> `2751205` --> `997d5c3`
+- **Old Commit Hash**: `0b5e76f`
+- **New Commit Hash**: `997d5c3`
+- **Timestamp (IST)**: `2026-12-31 12:19:00 IST`
+- **Commit Message**: `feat(profile): add editable ProfileScreen, dark mode toggle, app info, and logout`
+
+### Progression Summary
+Added `updateUserName` to `AppState` for local profile editing via `SharedPreferences`.
+Implemented `ProfileScreen` with editable display name, Dark Mode switch, Reset Learning Progress, app info (`Refundia v1.0.0`), and working Logout.
+Wired the Profile AppBar icon in `MainShell` to `ProfileScreen`.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [0b5e76f] - 2026-12-31 12:17:00 IST
 
 - **Progression**: `5f58c74` --> `1ef8444` --> `0b5e76f`
