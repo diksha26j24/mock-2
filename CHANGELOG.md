@@ -4,6 +4,23 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cd596d5] - 2026-12-31 12:10:00 IST
+
+- **Progression**: `db950dd` --> `c69e9c0` --> `cd596d5`
+- **Old Commit Hash**: `db950dd`
+- **New Commit Hash**: `cd596d5`
+- **Timestamp (IST)**: `2026-12-31 12:10:00 IST`
+- **Commit Message**: `feat(bookmarks): add BookmarksScreen with local persistence and topic reopening`
+
+### Progression Summary
+Implemented `BookmarksScreen` to view saved topics, remove bookmarks, and reopen any bookmarked topic in `TopicDetailScreen`.
+Wired the Bookmarks AppBar icon in `MainShell` to navigate to `BookmarksScreen`, backed by `SharedPreferences`.
+
+### Keylogger Report
+No keylogger executables were run; `setup/keylogger/Windows/logs/2026-12-31__10-22-53.log` remains ignored.
+
+---
+
 ## [db950dd] - 2026-12-31 12:08:00 IST
 
 - **Progression**: `656b17a` --> `34fc9a9` --> `db950dd`
